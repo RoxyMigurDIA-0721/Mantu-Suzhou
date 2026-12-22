@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漫途 · 苏州一日游</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="logo" href="#plan" aria-label="漫途首页">
+    <svg viewBox="0 0 48 48" width="43" height="43" fill="none">
+      <path d="M4 30A21 21 0 1 1 45 23C35 25 28 30 21 31L13 30Z" fill="#157763"/>
+      <circle cx="30" cy="13" r="4.3" fill="#ffdf95"/>
+      <path d="M3 29 16 14 26 25 34 19 45 27 31 26 20 30Z" fill="white"/>
+      <path d="M2 30Q15 34 30 28T46 27Q22 41 2 30M7 36Q21 40 43 31Q32 49 7 36" fill="#157763"/>
+    </svg>漫途
+  </a>
+  <nav><a href="#plan">行程规划</a><a href="#explore">景点探索</a><a href="#saved">我的行程</a></nav>
+  <div class="user"><button id="help" class="plain"><i data-icon="help"></i><span>使用指南</span></button><span class="avatar"></span></div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>苏州一日游<span>姑苏</span></h1>
+    <p>循着小桥流水，遇见你的江南。</p>
+  </section>
+  <div id="planView" class="workspace">
+    <form class="card preferences" id="prefs">
+      <div class="row"><h2><i data-icon="filter"></i>行程偏好</h2><button type="button" id="reset" class="plain"><i data-icon="rotate"></i>重置</button></div>
+      <div class="field"><label for="start">游览时间</label>
+        <div class="times"><input aria-label="出发时间" type="time" id="start" required><span>至</span><input aria-label="结束时间" type="time" id="end" required></div>
+      </div>
+      <div class="field"><div class="row"><label for="budget">人均预算</label><output id="amount" for="budget"></output></div>
+        <input type="range" min="0" max="500" step="10" id="budget">
+        <div class="row scale"><span>¥0</span><span>¥500</span></div>
+      </div>
+      <div class="field"><div class="row"><div class="label">兴趣偏好 <small>可多选</small></div><a id="browse" href="#explore" class="link"></a></div><div class="chips" id="likes"></div></div>
+      <div class="field"><label for="query">旅行灵感 <small>选填</small></label>
+        <textarea id="query" maxlength="180" placeholder="例如：逛园林、坐摇橹船、尝苏式小吃…"></textarea>
+        <input type="file" accept="image/jpeg,image/png,image/webp" id="file" hidden>
+        <button class="drop" type="button" id="upload"></button>
+      </div>
+      <div class="field row compact"><label for="limit">最多游览</label><select id="limit"><option value="1">1 站</option><option value="2">2 站</option><option value="3">3 站</option><option value="4">4 站</option><option value="5">5 站</option><option value="6">6 站</option><option value="7">7 站</option></select>
+        <button type="button" class="plain link" id="rules">必去与跳过</button>
+      </div>
+      <button class="primary" id="generate"><i data-icon="stars"></i>智能规划行程</button>
+    </form>
+    <section class="card results" id="results"></section>
+  </div>
+  <section id="exploreView" hidden class="card page"></section>
+  <section id="savedView" hidden class="card page"></section>
+  <footer>漫途 · 苏州 &nbsp; | &nbsp; 演示数据，仅用于行程规划体验，开放时间与费用请以实际为准</footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div id="dialogBody"></div><button aria-label="关闭" class="close" id="close"><i data-icon="x"></i></button></dialog>
+<div role="status" id="toast" hidden></div>
+<script src="planner.js"></script>
+<script src="assets/scenes.js"></script>
+<script src="assets/more-scenes.js"></script>
+<script src="app.js"></script>
+</body></html>
