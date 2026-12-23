@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漫途 · 江南旅行工作台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/vendor/leaflet.css">
+<link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+<header><div class="wrap row">
+<a class="brand" href="/"><svg viewBox="0 0 48 48" width="38" height="38" fill="#117560"><circle cx="24" cy="24" r="22"/><circle cx="31" cy="14" r="4" fill="#ffda88"/><path fill="#fff" d="M5 30 18 13 26 23 31 18 43 30Q35 25 29 29T5 30M9 34Q15 38 27 34T39 34Q24 44 9 34"/></svg>漫途</a>
+<nav><button data-view="work" class="active">行程工作台</button><button data-view="explore">景点库</button><button data-view="history">我的行程</button><button data-view="admin" hidden>管理</button><a href="/index.html">苏州一日游 ↗</a></nav>
+<button id="account" class="outline" disabled>登录 / 注册</button>
+</div></header>
+<main class="wrap">
+<section id="work">
+  <div class="hero">
+    <h1>江南漫游计划</h1>
+    <p>说说你的出行想法，先核对需求，再安排行程。</p>
+    <form id="chat"><input id="message" maxlength="500" placeholder="试试：杭州 3 天，2 人，预算 2000 元，第二天去博物馆" required><button class="primary">解析需求 ↗</button></form>
+    <div class="inline"><button id="dialogue">对话记录</button><button id="fresh">＋ 新会话</button><span id="services"></span></div>
+  </div>
+  <div id="notice" role="status" hidden></div>
+  <div class="layout">
+    <form id="params" class="panel">
+      <div class="row"><h2>出行偏好</h2><button type="button" id="defaults">恢复默认</button></div>
+      <div class="fields" id="inputs"></div>
+      <h3>旅行兴趣</h3><div id="likes" class="chips"></div>
+      <details><summary>必去与排除 <span id="ruleCount"></span></summary><div id="rules"></div></details>
+      <details><summary>预算分配与天气</summary><div id="extra" class="fields"></div></details>
+      <div id="requests"></div>
+      <button class="primary wide" id="generate">确认并规划行程</button>
+    </form>
+    <section id="result" class="panel"></section>
+    <aside>
+      <section class="panel"><div class="row"><h2>路线地图</h2><label class="inline"><input type="checkbox" id="tiles">在线底图</label></div>
+        <div id="map"></div><div id="legend" class="inline"></div>
+        <small>连线仅示意顺序，不用于导航。勾选后向 OpenStreetMap 请求地图。</small>
+      </section>
+      <section class="panel" id="finance"></section>
+      <section class="panel" id="trace"></section>
+    </aside>
+  </div>
+</section>
+<section class="panel" id="explore" hidden></section>
+<section class="panel" id="history" hidden></section>
+<section class="panel" id="admin" hidden></section>
+<footer>漫途 · 教学原型　｜　图像为示意素材，票价、开放时间、坐标与交通为示例，出行前请核实。</footer>
+</main>
+<dialog><div class="row"><h2 id="modalTitle"></h2><button id="close" aria-label="关闭">✕</button></div><section id="modal"></section><p id="modalError" role="alert"></p></dialog>
+<div id="toast" hidden role="alert"></div>
+<section id="printout"></section>
+<script src="/vendor/leaflet.js"></script><script src="/vendor/charts.js"></script>
+<script src="/vendor/csv.js"></script><script src="/vendor/excel.js"></script>
+<script src="/assets/scenes.js"></script><script src="/assets/more-scenes.js"></script>
+<script src="/studio.js"></script>
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "name": "mantu-suzhou",
+  "private": true,
+  "version": "2.0.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test tests/*.test.js",
+    "evaluate": "node --env-file-if-exists=.env tests/evaluate.js"
+  },
+  "dependencies": {
+    "echarts": "^6.1.0",
+    "leaflet": "^1.9.4",
+    "papaparse": "^5.7.2",
+    "read-excel-file": "^5.8.8"
+  }
+}

@@ -1,4 +1,11 @@
 const $=id=>document.getElementById(id)
+if(location.protocol!=='file:'){
+  const studio=document.createElement('a')
+  studio.href='/'
+  studio.textContent='← 多日工作台'
+  studio.className='link'
+  document.querySelector('.hero').append(studio)
+}
 const shapes={
   art:'M12 3a9 9 0 1 0 0 18q3 0 2-3t3-4q5 0 4-5Q19 3 12 3ZM7 11h.2M10 7h.2M15 7h.2M18 10h.2',
   hills:'M2 20 10 5l5 9 3-5 5 11ZM7 11l3 2 3-2M20 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
